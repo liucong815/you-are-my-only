@@ -3,136 +3,173 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For You</title>
+    <title>You are my only</title>
     <style>
-        *{margin:0;padding:0;box-sizing:border-box;}
-        body{
-            min-height:100vh;
-            background:linear-gradient(160deg,#1a1f2e 0%,#2b1f3a 50%,#3a2230 100%);
-            color:#fff;
-            font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-            padding:30px 20px;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
         }
-        .wrap{max-width:560px;margin:0 auto;}
-        .home{text-align:center;padding-top:12vh;}
-        .home .heart{font-size:46px;color:#f87171;margin-bottom:24px;}
-        .home h1{font-size:26px;font-weight:500;letter-spacing:2px;margin-bottom:14px;}
-        .home p.sub{color:#bbb;font-size:15px;line-height:1.8;margin-bottom:40px;}
-        .menu{display:flex;flex-direction:column;gap:16px;}
-        .menu a{
-            display:block;
-            background:rgba(255,255,255,0.06);
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a142b, #2b1b3b);
+            color: #fff;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        /* 飘落爱心星星 */
+        .fall {
+            position: fixed;
+            pointer-events: none;
+            animation: fall 10s linear infinite;
+            opacity: 0.6;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-30px); }
+            100% { transform: translateY(110vh); }
+        }
+        .heart-top {
+            text-align: center;
+            font-size: 48px;
+            animation: beat 1s ease-in-out infinite;
+            margin-bottom: 16px;
+        }
+        @keyframes beat {
+            0%,100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        h1 {
+            text-align: center;
+            font-size: 42px;
+            background: linear-gradient(90deg,#ffb6c1,#fff,#ffb6c1);
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom:12px;
+        }
+        .subtitle {
+            text-align:center;
+            color:#c9c2d8;
+            font-size:18px;
+            margin-bottom:40px;
+        }
+        .btn-box {
+            display: flex;
+            flex-direction: column;
+            gap:16px;
+            margin-bottom:50px;
+        }
+        .item-btn {
+            background: rgba(255,255,255,0.08);
             border:1px solid rgba(255,255,255,0.12);
             border-radius:16px;
-            padding:20px 22px;
-            color:#fff;text-decoration:none;
-            transition:all .25s;
+            padding:22px 16px;
         }
-        .menu a:hover{background:rgba(255,255,255,0.12);transform:translateY(-2px);}
-        .menu .num{font-size:13px;color:#f87171;letter-spacing:2px;margin-bottom:6px;}
-        .menu .title{font-size:18px;margin-bottom:4px;}
-        .menu .desc{font-size:13px;color:#aaa;}
-        .page{display:none;padding-top:6vh;}
-        .page.active{display:block;}
-        .page h2{font-size:22px;font-weight:500;margin-bottom:20px;}
-        .card{
-            background:rgba(255,255,255,0.06);
-            border:1px solid rgba(255,255,255,0.12);
-            border-radius:16px;
-            padding:22px;
-            line-height:1.9;
-            color:#ddd;
+        .num {
+            color:#ff8899;
+            font-size:20px;
+            font-weight:bold;
+        }
+        .item-title {
+            font-size:22px;
+            margin:4px 0 6px;
+        }
+        .item-desc {
+            color:#c2bdd3;
             font-size:15px;
         }
-        .back{
-            display:inline-block;margin-top:28px;
-            color:#bbb;text-decoration:none;font-size:14px;
-            border:1px solid rgba(255,255,255,0.15);
-            border-radius:10px;padding:10px 18px;
+        .section-title {
+            font-size:26px;
+            margin:30px 0 16px;
         }
-        .back:hover{color:#fff;}
-        .tip{margin-top:18px;color:#888;font-size:12px;line-height:1.7;}
+        .text-card {
+            background:rgba(255,255,255,0.07);
+            border-radius:16px;
+            padding:20px;
+            line-height:1.7;
+            color:#eee;
+        }
+        /* 照片墙 */
+        .photo-wall {
+            margin-top:16px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap:10px;
+        }
+        .photo-big {
+            grid-column: span 2;
+            border-radius:14px;
+            height:200px;
+            background:rgba(255,255,255,0.06);
+            overflow:hidden;
+        }
+        .photo-small {
+            border-radius:14px;
+            height:140px;
+            background:rgba(255,255,255,0.06);
+            overflow:hidden;
+        }
+        img {
+            width:100%;
+            height:100%;
+            object-fit: cover;
+        }
     </style>
 </head>
 <body>
-<div class="wrap">
+    <div class="heart-top">❤️</div>
+    <h1>You are my only.</h1>
+    <div class="subtitle">有些话，想慢慢讲给你听。</div>
 
-    <section id="home" class="home active">
-        <div class="heart">♥</div>
-        <h1>You are my only.</h1>
-        <p class="sub">有些话，想慢慢讲给你听。</p>
-        <nav class="menu">
-            <a href="#page-letter" data-page="letter">
-                <div class="num">01</div>
-                <div class="title">写给你的话</div>
-                <div class="desc">几句想对你说的心里话</div>
-            </a>
-            <a href="#page-moments" data-page="moments">
-                <div class="num">02</div>
-                <div class="title">想和你一起做的事</div>
-                <div class="desc">那些没来得及实现的小愿望</div>
-            </a>
-            <a href="#page-forever" data-page="forever">
-                <div class="num">03</div>
-                <div class="title">关于未来</div>
-                <div class="desc">我心里悄悄规划好的以后</div>
-            </a>
-        </nav>
-    </section>
-
-    <section id="page-letter" class="page">
-        <h2>写给你的话</h2>
-        <div class="card">
-            遇见你之前，我觉得日子就这样过着；遇见你之后，我开始期待每一个明天。<br><br>
-            我不擅长说太多好听的话，只想把最真诚的一份心意，放在这里给你。
+    <div class="btn-box">
+        <div class="item-btn">
+            <div class="num">01</div>
+            <div class="item-title">写给你的话</div>
+            <div class="item-desc">几句想对你说的心里话</div>
         </div>
-        <p class="tip">（这里的文字你可以自己改成你想说的话）</p>
-        <a class="back" href="#home" data-home>← 返回</a>
-    </section>
-
-    <section id="page-moments" class="page">
-        <h2>想和你一起做的事</h2>
-        <div class="card">
-            · 一起慢慢吃完一顿晚饭<br>
-            · 傍晚在街上随便走走<br>
-            · 一起看一场电影，喝同一杯奶茶<br>
-            · 把普通的日子，过成我们的纪念日
+        <div class="item-btn">
+            <div class="num">02</div>
+            <div class="item-title">想和你一起做的事</div>
+            <div class="item-desc">那些没来得及实现的小愿望</div>
         </div>
-        <p class="tip">（可以按你自己想做的事来改）</p>
-        <a class="back" href="#home" data-home>← 返回</a>
-    </section>
-
-    <section id="page-forever" class="page">
-        <h2>关于未来</h2>
-        <div class="card">
-            我想要的未来很简单：<br><br>
-            身边是你，日子安稳，三餐四季，一直走下去。<br><br>
-            如果你也愿意，剩下的路，我们一起慢慢走。
+        <div class="item-btn">
+            <div class="num">03</div>
+            <div class="item-title">关于未来</div>
+            <div class="item-desc">我心里悄悄规划好的以后</div>
         </div>
-        <p class="tip">（这里的文字可以换成你的想法）</p>
-        <a class="back" href="#home" data-home>← 返回</a>
-    </section>
+    </div>
 
-</div>
+    <div class="section-title">写给你的话</div>
+    <div class="text-card">
+        遇见你之前，我觉得日子就这样过着；遇见你之后，我开始期待每一个明天。
+    </div>
 
-<script>
-    function showPage(id){
-        document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-        document.getElementById('home').classList.remove('active');
-        document.getElementById(id).classList.add('active');
-        window.scrollTo(0,0);
-    }
-    function showHome(){
-        document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-        document.getElementById('home').classList.add('active');
-        window.scrollTo(0,0);
-    }
-    document.querySelectorAll('[data-page]').forEach(a=>{
-        a.addEventListener('click',e=>{e.preventDefault();showPage('page-'+a.dataset.page);});
-    });
-    document.querySelectorAll('[data-home]').forEach(a=>{
-        a.addEventListener('click',e=>{e.preventDefault();showHome();});
-    });
-</script>
+    <div class="section-title">我们的照片</div>
+    <div class="photo-wall">
+        <div class="photo-big">
+            <img src="assets/photo1.jpg" alt="合照">
+        </div>
+        <div class="photo-small">
+            <img src="assets/photo2.jpg" alt="照片">
+        </div>
+        <div class="photo-small">
+            <img src="assets/photo3.jpg" alt="照片">
+        </div>
+    </div>
+
+    <script>
+        // 生成飘落爱心星星
+        function createFall() {
+            const el = document.createElement("div");
+            el.className = "fall";
+            el.innerText = Math.random()>0.5 ? "❤️" : "✦";
+            el.style.left = Math.random()*100 + "vw";
+            el.style.animationDuration = (6 + Math.random()*6) + "s";
+            document.body.appendChild(el);
+            setTimeout(()=>el.remove(),12000);
+        }
+        setInterval(createFall,400);
+    </script>
 </body>
 </html>
