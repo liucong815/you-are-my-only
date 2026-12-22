@@ -22,9 +22,11 @@
         /* 飘落爱心星星 */
         .fall {
             position: fixed;
+            top: 0;
             pointer-events: none;
             animation: fall 10s linear infinite;
             opacity: 0.6;
+            z-index: 0;
         }
         @keyframes fall {
             0% { transform: translateY(-30px); }
@@ -35,6 +37,8 @@
             font-size: 48px;
             animation: beat 1s ease-in-out infinite;
             margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
         }
         @keyframes beat {
             0%,100% { transform: scale(1); }
@@ -47,24 +51,35 @@
             -webkit-background-clip: text;
             color: transparent;
             margin-bottom:12px;
+            position: relative;
+            z-index: 1;
         }
         .subtitle {
             text-align:center;
             color:#c9c2d8;
             font-size:18px;
             margin-bottom:40px;
+            position: relative;
+            z-index: 1;
         }
         .btn-box {
             display: flex;
             flex-direction: column;
             gap:16px;
             margin-bottom:50px;
+            position: relative;
+            z-index: 1;
         }
         .item-btn {
             background: rgba(255,255,255,0.08);
             border:1px solid rgba(255,255,255,0.12);
             border-radius:16px;
             padding:22px 16px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .item-btn:hover {
+            background: rgba(255,255,255,0.12);
         }
         .num {
             color:#ff8899;
@@ -79,9 +94,23 @@
             color:#c2bdd3;
             font-size:15px;
         }
+        .page {
+            display: none;
+            position: relative;
+            z-index: 1;
+        }
+        .page.active {
+            display: block;
+        }
+        .back-btn {
+            color: #ffb6c1;
+            margin-bottom: 20px;
+            cursor: pointer;
+            font-size: 17px;
+        }
         .section-title {
             font-size:26px;
-            margin:30px 0 16px;
+            margin-bottom:16px;
         }
         .text-card {
             background:rgba(255,255,255,0.07);
@@ -118,58 +147,114 @@
     </style>
 </head>
 <body>
-    <div class="heart-top">❤️</div>
-    <h1>You are my only.</h1>
-    <div class="subtitle">有些话，想慢慢讲给你听。</div>
+    <div class="fall-container"></div>
 
-    <div class="btn-box">
-        <div class="item-btn">
-            <div class="num">01</div>
-            <div class="item-title">写给你的话</div>
-            <div class="item-desc">几句想对你说的心里话</div>
-        </div>
-        <div class="item-btn">
-            <div class="num">02</div>
-            <div class="item-title">想和你一起做的事</div>
-            <div class="item-desc">那些没来得及实现的小愿望</div>
-        </div>
-        <div class="item-btn">
-            <div class="num">03</div>
-            <div class="item-title">关于未来</div>
-            <div class="item-desc">我心里悄悄规划好的以后</div>
+    <!-- 主页 -->
+    <div id="home" class="page active">
+        <div class="heart-top">❤️</div>
+        <h1>You are my only.</h1>
+        <div class="subtitle">有些话，想慢慢讲给你听。</div>
+
+        <div class="btn-box">
+            <div class="item-btn" data-target="page1">
+                <div class="num">01</div>
+                <div class="item-title">写给你的话</div>
+                <div class="item-desc">几句想对你说的心里话</div>
+            </div>
+            <div class="item-btn" data-target="page2">
+                <div class="num">02</div>
+                <div class="item-title">想和你一起做的事</div>
+                <div class="item-desc">那些没来得及实现的小愿望</div>
+            </div>
+            <div class="item-btn" data-target="page3">
+                <div class="num">03</div>
+                <div class="item-title">关于未来</div>
+                <div class="item-desc">我心里悄悄规划好的以后</div>
+            </div>
+            <div class="item-btn" data-target="page4">
+                <div class="num">04</div>
+                <div class="item-title">我们的照片</div>
+                <div class="item-desc">留存属于我们的瞬间</div>
+            </div>
         </div>
     </div>
 
-    <div class="section-title">写给你的话</div>
-    <div class="text-card">
-        遇见你之前，我觉得日子就这样过着；遇见你之后，我开始期待每一个明天。
+    <!-- 页面1 -->
+    <div id="page1" class="page">
+        <div class="back-btn" data-back="home">← 返回</div>
+        <div class="section-title">写给你的话</div>
+        <div class="text-card">
+            遇见你之前，我觉得日子就这样过着；遇见你之后，我开始期待每一个明天。
+        </div>
     </div>
 
-    <div class="section-title">我们的照片</div>
-    <div class="photo-wall">
-        <div class="photo-big">
-            <img src="assets/photo1.jpg" alt="合照">
+    <!-- 页面2 -->
+    <div id="page2" class="page">
+        <div class="back-btn" data-back="home">← 返回</div>
+        <div class="section-title">想和你一起做的事</div>
+        <div class="text-card">
+            一起散步，一起看晚霞，一起去很多地方，慢慢把清单上的小事全部完成。
         </div>
-        <div class="photo-small">
-            <img src="assets/photo2.jpg" alt="照片">
+    </div>
+
+    <!-- 页面3 -->
+    <div id="page3" class="page">
+        <div class="back-btn" data-back="home">← 返回</div>
+        <div class="section-title">关于未来</div>
+        <div class="text-card">
+            希望往后的日子，身边一直是你，岁岁年年，长久相伴。
         </div>
-        <div class="photo-small">
-            <img src="assets/photo3.jpg" alt="照片">
+    </div>
+
+    <!-- 页面4 照片 -->
+    <div id="page4" class="page">
+        <div class="back-btn" data-back="home">← 返回</div>
+        <div class="section-title">我们的照片</div>
+        <div class="photo-wall">
+            <div class="photo-big">
+                <img src="assets/photo1.jpg" alt="合照">
+            </div>
+            <div class="photo-small">
+                <img src="assets/photo2.jpg" alt="照片">
+            </div>
+            <div class="photo-small">
+                <img src="assets/photo3.jpg" alt="照片">
+            </div>
         </div>
     </div>
 
     <script>
-        // 生成飘落爱心星星
+        // 飘落爱心星星
         function createFall() {
             const el = document.createElement("div");
             el.className = "fall";
             el.innerText = Math.random()>0.5 ? "❤️" : "✦";
             el.style.left = Math.random()*100 + "vw";
             el.style.animationDuration = (6 + Math.random()*6) + "s";
-            document.body.appendChild(el);
+            document.querySelector('.fall-container').appendChild(el);
             setTimeout(()=>el.remove(),12000);
         }
         setInterval(createFall,400);
+
+        // 页面切换
+        const items = document.querySelectorAll('.item-btn');
+        const backBtns = document.querySelectorAll('.back-btn');
+        const pages = document.querySelectorAll('.page');
+
+        items.forEach(btn=>{
+            btn.onclick = ()=>{
+                const targetId = btn.dataset.target;
+                pages.forEach(p=>p.classList.remove('active'));
+                document.getElementById(targetId).classList.add('active');
+            }
+        })
+        backBtns.forEach(btn=>{
+            btn.onclick = ()=>{
+                const backId = btn.dataset.back;
+                pages.forEach(p=>p.classList.remove('active'));
+                document.getElementById(backId).classList.add('active');
+            }
+        })
     </script>
 </body>
 </html>
